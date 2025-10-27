@@ -3,6 +3,8 @@ package handlers
 import (
 	"encoding/json"
 	"net/http"
+
+	"github.com/kasariks/password_manager/internal/marshalerrors_json"
 )
 
 type greetings struct {
@@ -15,7 +17,7 @@ func MainHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	res, err := json.Marshal(greetings)
 	if err != nil {
-		http.Error(w, "error with greetings", http.StatusInternalServerError)
+		w.Write(marshalerrors_json.ErrorGreetingsJson(err))
 		return
 	}
 	w.Write(res)
