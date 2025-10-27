@@ -1,10 +1,11 @@
 package server
 
 import (
-	"io"
 	"log"
 	"net/http"
 	"time"
+
+	"github.com/kasariks/password_manager/internal/handlers"
 )
 
 var httpPort = ":8080"
@@ -21,9 +22,7 @@ func CreateServer(logger *log.Logger) (*routerData, error) {
 }
 
 func initHandlers() {
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		io.WriteString(w, "жопа")
-	})
+	http.HandleFunc("/", handlers.MainHandler)
 }
 
 func newRouterData(logger *log.Logger) *routerData {
